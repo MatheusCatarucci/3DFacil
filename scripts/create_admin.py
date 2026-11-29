@@ -20,8 +20,6 @@ def main() -> None:
 
     if not nome or not email:
         sys.exit("Nome e e-mail são obrigatórios.")
-    if len(senha) < 8:
-        sys.exit("A senha precisa ter pelo menos 8 caracteres.")
     if senha != confirmacao:
         sys.exit("As senhas não conferem.")
     if len(senha.encode("utf-8")) > 72:
