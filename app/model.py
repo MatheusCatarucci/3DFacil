@@ -16,7 +16,7 @@ def buscarUsuarioPorEmail(email: str):
             SELECT id, name, email, password_hash
             FROM users
             WHERE email = ?
-        """, (email,))
+        """, (email))
 
         usuario = cursor.fetchone()
 
@@ -50,6 +50,26 @@ def getUsers():
 
         usuario = cursor.fetchall()
         print(usuario)
+        return dict(usuario) if usuario else None
+
+    finally:
+        cursor.close()
+
+def getUserById(id):
+    conexao = sqlite3.connect(DATABASE_PATH)
+    conexao.row_factory = sqlite3.Row
+
+    try:
+        cursor = conexao.cursor()
+
+        cursor.execute(
+            """
+            SELECT * FROM USERS WHERE ID = ?
+            """, (id)
+        )
+
+        usuario = cursor.fetchone()
+
         return dict(usuario) if usuario else None
 
     finally:
