@@ -143,9 +143,9 @@ async def login(request: Request, usuario_form: Usuario):
     
 @app.get("/dashboard")
 async def dashboard(request: Request):
-    verificarSessao(request)
+    sessao = await verificarSessao(request)
     
-    if not verificarSessao(request):
+    if not sessao:
         return RedirectResponse(
             url="/login",
             status_code=status.HTTP_302_FOUND
@@ -155,16 +155,15 @@ async def dashboard(request: Request):
 
     return templates.TemplateResponse(
         request=request,
-        name="dashboard.html",
-        context= contexto
+        name="dashboard.html"
     )
 
 
 @app.get("/gerenciar")
 async def gerenciar(request: Request):
-    verificarSessao(request)
+    sessao = await verificarSessao(request)
 
-    if not verificarSessao(request):
+    if not sessao:
         return RedirectResponse(
             url="/login",
             status_code=status.HTTP_302_FOUND
