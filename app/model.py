@@ -20,16 +20,6 @@ def buscarUsuarioPorEmail(email: str):
 
         usuario = cursor.fetchone()
 
-        # --- DEBUG (comentado) ---
-        # if usuario:
-        #     print(f"Email no banco: {usuario['email']}")
-        #     print(f"ID do usuário: {usuario['id']}")
-        #     print(f"Nome: {usuario['name']}")
-        #     print(f"Hash encontrado: {usuario['password_hash']}")
-        # else:
-        #     print("Nenhum usuário encontrado.")
-        # -------------------------
-
         return dict(usuario) if usuario else None
 
     finally:
